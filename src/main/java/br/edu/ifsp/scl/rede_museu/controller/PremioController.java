@@ -1,65 +1,44 @@
 package br.edu.ifsp.scl.rede_museu.controller;
 
-import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-import br.edu.ifsp.scl.rede_museu.model.dao.PremioDAO;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import br.edu.ifsp.scl.rede_museu.service.PremioService;
 import br.edu.ifsp.scl.rede_museu.model.domain.Premio;
 
 @RestController
 @RequestMapping("/premios")
 public class PremioController {
-
     @Autowired
-    private PremioDAO dao;
+    private PremioService service;
 
     @GetMapping("/listar")
-    public List<Premio> getPacientes(){
-        return dao.findAll();
+    public ResponseEntity<?> listar() {
+        return service.listar();
     }
 
     @GetMapping("/listar/{id}")
-    public Premio getPaciente(@PathVariable("id") Long id){
-        Premio p = null;
-
-        if ( dao.existsById(id) ){
-            p = dao.findById(id).get();
-        }
-
-        return p;
+    public ResponseEntity<?> buscar(@PathVariable("id") Long id) {
+        return service.buscar(id);
     }
 
     @PostMapping("/inserir/")
-    public Premio inserirMuseu(@RequestBody Premio premio){
-        return dao.save(premio);
+    public ResponseEntity<String> inserir(@RequestBody Premio premio) {
+        return service.criar(premio);
     }
-    /*
+
     @PutMapping("/alterar/{id}")
-    public Premio alterarPremio(@PathVariable("id") Long id, @RequestBody Premio premio){
-        Premio p=dao.findById(id).get();
-        p.setTitulo(premio.getTitulo());
-        p.setAno(premio.getAno());
-        p.setHonorifico(premio.getHonorifico());
-        p.setExposicao(premio.getExposicao());
-        return dao.save(p);
+    public ResponseEntity<String> alterar(@PathVariable("id") Long id, @RequestBody Premio premio) {
+        return service.editar(id, premio);
     }
-    */
-    @PutMapping("/alterar/")
-    public Premio alterarPremio(@RequestBody Premio premio){
-        return dao.save(premio);
-    }
+
     @DeleteMapping("/deletar/{id}")
-    public String deletarPremio(@PathVariable("id") Long id){
-        dao.deleteById(id);
-        return "Prêmio deletado com sucesso!";
+    public ResponseEntity<String> deletar(@PathVariable("id") Long id) {
+        return service.deletar(id);
+    }
+
+    @GetMapping("/exposicao/{idExposicao}")
+    public ResponseEntity<?> porExposicao(@PathVariable("idExposicao") Long idExposicao) {
+        return service.listarPorExposicao(idExposicao);
     }
 }

@@ -1,71 +1,63 @@
 package br.edu.ifsp.scl.rede_museu.model.domain;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.*;
 
 @Entity
-public class Premio{
+public class Premio {
     @Id
-    @GeneratedValue(strategy=GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable=false)
+    @Column(nullable = false)
     private String titulo;
 
-    @Column(nullable=false)
+    @Column(nullable = false)
     private int ano;
 
-    @Column(nullable=false, length=100) 
+    @Column(length = 100)
     private String honorifico;
     
-    @OneToOne
-    @JoinColumn(name="id_exposicao")
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "id_exposicao", nullable = false)
     private Exposicao exposicao;
 
     public Long getId() {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setId(Long v) {
+        id = v;
     }
 
     public String getTitulo() {
         return titulo;
     }
 
-    public void setTitulo(String titulo) {
-        this.titulo = titulo;
+    public void setTitulo(String v) {
+        titulo = v;
     }
 
     public int getAno() {
         return ano;
     }
 
-    public void setAno(int ano) {
-        this.ano = ano;
+    public void setAno(int v) {
+        ano = v;
     }
 
     public String getHonorifico() {
         return honorifico;
     }
 
-    public void setHonorifico(String honorifico) {
-        this.honorifico = honorifico;
+    public void setHonorifico(String v) {
+        honorifico = v;
     }
 
     public Exposicao getExposicao() {
         return exposicao;
     }
 
-    public void setExposicao(Exposicao exposicao) {
-        this.exposicao = exposicao;
+    public void setExposicao(Exposicao v) {
+        exposicao = v;
     }
-
-
 }

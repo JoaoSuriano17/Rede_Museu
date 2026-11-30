@@ -1,71 +1,44 @@
 package br.edu.ifsp.scl.rede_museu.controller;
 
-import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-import br.edu.ifsp.scl.rede_museu.model.dao.ObraDAO;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import br.edu.ifsp.scl.rede_museu.service.ObraService;
 import br.edu.ifsp.scl.rede_museu.model.domain.Obra;
-
 
 @RestController
 @RequestMapping("/obras")
 public class ObraController {
-
     @Autowired
-    private ObraDAO dao;
+    private ObraService service;
 
     @GetMapping("/listar")
-    public List<Obra> getPacientes(){
-        return dao.findAll();
+    public ResponseEntity<?> listar() {
+        return service.listar();
     }
 
     @GetMapping("/listar/{id}")
-    public Obra getPaciente(@PathVariable("id") Long id){
-        Obra p = null;
-
-        if ( dao.existsById(id) ){
-            p = dao.findById(id).get();
-        }
-
-        return p;
+    public ResponseEntity<?> buscar(@PathVariable("id") Long id) {
+        return service.buscar(id);
     }
 
     @PostMapping("/inserir/")
-    public Obra inserirObra(@RequestBody Obra obra){
-        return dao.save(obra);
+    public ResponseEntity<String> inserir(@RequestBody Obra obra) {
+        return service.criar(obra);
     }
-    /*
+
     @PutMapping("/alterar/{id}")
-    public Obra alterarObra(@PathVariable("id") Long id, @RequestBody Obra obra){
-        Obra o=dao.findById(id).get();
-        o.setTitulo(obra.getTitulo());
-        o.setAno(obra.getAno());
-        o.setDesignacao(obra.getDesignacao());
-        o.setMovimento(obra.getMovimento());
-        o.setComprimento(obra.getComprimento());
-        o.setAltura(obra.getAltura());
-        o.setProfundidade(obra.getProfundidade());
-        o.setArtista(obra.getArtista());
-        o.setExposicao(obra.getExposicao());
-        return dao.save(o);
+    public ResponseEntity<String> alterar(@PathVariable("id") Long id, @RequestBody Obra obra) {
+        return service.editar(id, obra);
     }
-    */
-    @PutMapping("/alterar/")
-    public Obra alterarObra(@RequestBody Obra obra){
-        return dao.save(obra);
-    }
+
     @DeleteMapping("/deletar/{id}")
-    public String deletarObra(@PathVariable("id") Long id){
-        dao.deleteById(id);
-        return "Obra deletada com sucesso!";
+    public ResponseEntity<String> deletar(@PathVariable("id") Long id) {
+        return service.deletar(id);
+    }
+
+    @GetMapping("/exposicao/{idExposicao}")
+    public ResponseEntity<?> porExposicao(@PathVariable("idExposicao") Long idExposicao) {
+        return service.listarPorExposicao(idExposicao);
     }
 }

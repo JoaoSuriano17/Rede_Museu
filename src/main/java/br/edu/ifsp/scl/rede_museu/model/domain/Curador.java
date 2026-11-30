@@ -1,57 +1,65 @@
 package br.edu.ifsp.scl.rede_museu.model.domain;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import java.util.ArrayList;
+import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
 
 @Entity
-public class Curador{
+public class Curador {
     @Id
-    @GeneratedValue(strategy=GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable=false)
+    @Column(nullable = false)
     private String nome;
 
-    //Maior ou igua a 1000(o sáçlário míniò) @DecimalMin
+    @Column(nullable = false)
     private int salario;
 
     private String formacao;
+    
+    @OneToMany(mappedBy = "curador")
+    @JsonIgnore
+    private List<Exposicao> exposicoes = new ArrayList<>();
 
     public Long getId() {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setId(Long v) {
+        id = v;
     }
 
     public String getNome() {
         return nome;
     }
 
-    public void setNome(String nome) {
-        this.nome = nome;
+    public void setNome(String v) {
+        nome = v;
     }
 
     public int getSalario() {
         return salario;
     }
 
-    public void setSalario(int salario) {
-        this.salario = salario;
+    public void setSalario(int v) {
+        salario = v;
     }
 
     public String getFormacao() {
         return formacao;
     }
 
-    public void setFormacao(String formacao) {
-        this.formacao = formacao;
+    public void setFormacao(String v) {
+        formacao = v;
     }
 
+    public List<Exposicao> getExposicoes() {
+        return exposicoes;
+    }
 
-    
+    public void setExposicoes(List<Exposicao> v) {
+        exposicoes = v;
+    }
 }

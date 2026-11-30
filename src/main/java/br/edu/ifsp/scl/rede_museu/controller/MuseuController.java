@@ -1,66 +1,39 @@
 package br.edu.ifsp.scl.rede_museu.controller;
 
-import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-import br.edu.ifsp.scl.rede_museu.model.dao.MuseuDAO;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import br.edu.ifsp.scl.rede_museu.service.MuseuService;
 import br.edu.ifsp.scl.rede_museu.model.domain.Museu;
 
 @RestController
 @RequestMapping("/museus")
 public class MuseuController {
-
     @Autowired
-    private MuseuDAO dao;
+    private MuseuService service;
 
     @GetMapping("/listar")
-    public List<Museu> getPacientes(){
-        return dao.findAll();
+    public ResponseEntity<?> listar() {
+        return service.listar();
     }
 
     @GetMapping("/listar/{id}")
-    public Museu getPaciente(@PathVariable("id") Long id){
-        Museu p = null;
-
-        if ( dao.existsById(id) ){
-            p = dao.findById(id).get();
-        }
-
-        return p;
+    public ResponseEntity<?> buscar(@PathVariable("id") Long id) {
+        return service.buscar(id);
     }
 
     @PostMapping("/inserir/")
-    public Museu inserirMuseu(@RequestBody Museu museu){
-        return dao.save(museu);
+    public ResponseEntity<String> inserir(@RequestBody Museu museu) {
+        return service.criar(museu);
     }
-    /*
+
     @PutMapping("/alterar/{id}")
-    public Museu alterarMuseu(@PathVariable("id") Long id, @RequestBody Museu museu){
-        Museu m=dao.findById(id).get();
-        m.setNome(museu.getNome());
-        m.setLogradouro(museu.getLogradouro());
-        m.setNumero(museu.getNumero());
-        m.setCep(museu.getCep());
-        m.setDescricao(museu.getDescricao());
-        return dao.save(m);
+    public ResponseEntity<String> alterar(@PathVariable("id") Long id, @RequestBody Museu museu) {
+        return service.editar(id, museu);
     }
-    */
-    @PutMapping("/alterar/")
-    public Museu alterarMuseu(@RequestBody Museu museu){
-        return dao.save(museu);
-    }
+
     @DeleteMapping("/deletar/{id}")
-    public String deletarMuseu(@PathVariable("id") Long id){
-        dao.deleteById(id);
-        return "Museu deletado com sucesso!";
+    public ResponseEntity<String> deletar(@PathVariable("id") Long id) {
+        return service.deletar(id);
     }
 }
