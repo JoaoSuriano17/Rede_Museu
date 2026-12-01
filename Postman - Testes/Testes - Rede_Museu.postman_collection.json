@@ -1,0 +1,689 @@
+{
+  "info": {
+    "_postman_id": "b79771a9-230e-4b9f-932f-b64c2169ec83",
+    "name": "Testes - Rede_Museu",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60663751",
+    "_collection_link": "https://go.postman.co/collection/60663751-b79771a9-230e-4b9f-932f-b64c2169ec83?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Curador",
+      "item": [
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/curadores/listar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "curadores",
+                "listar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar por Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/curadores/listar/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "curadores",
+                "listar",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Inserir",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"formacao\": \"Sociologia\",\r\n    \"nome\": \"Albert André\",\r\n    \"salario\": 25000\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/curadores/inserir/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "curadores",
+                "inserir",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Alterar",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"formacao\": \"Belas Artes belíssimas\",\r\n    \"nome\": \"Cássio Scarpa\",\r\n    \"salario\": 20000\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/curadores/alterar/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "curadores",
+                "alterar",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/curadores/deletar/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "curadores",
+                "deletar",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Obra",
+      "item": [
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/obras/listar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "obras",
+                "listar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar por Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/obras/listar/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "obras",
+                "listar",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Inserir",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"altura\": 89.2,\r\n    \"ano\": 1889,\r\n    \"artista\": \"Van Gogh\",\r\n    \"comprimento\": 240.7,\r\n    \"designacao\": \"Pintura\",\r\n    \"exposicao\": {\r\n        \"curador\": {\r\n            \"id\": 1\r\n        },\r\n        \"id\": 1\r\n    },\r\n    \"movimento\": \"Pós-impressionismo\",\r\n    \"profundidade\": null,\r\n    \"titulo\": \"A Noite Estrelada\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/obras/inserir/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "obras",
+                "inserir",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Alterar",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"altura\": 89.2,\r\n    \"ano\": 1889,\r\n    \"artista\": \"Van Gogh\",\r\n    \"comprimento\": 240.7,\r\n    \"designacao\": \"Pintura\",\r\n    \"exposicao\": {\r\n        \"id\": 3\r\n    },\r\n    \"movimento\": \"Pós-impressionismo\",\r\n    \"profundidade\": null,\r\n    \"titulo\": \"A Noite Estrelada\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/obras/alterar/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "obras",
+                "alterar",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/obras/deletar/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "obras",
+                "deletar",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exposição",
+      "item": [
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/exposicoes/listar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "exposicoes",
+                "listar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar por Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/exposicoes/listar/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "exposicoes",
+                "listar",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Inserir",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"curador\": {\r\n        \"id\": 1\r\n    },\r\n    \"data_inicio\": \"2026-03-04\",\r\n    \"data_termino\": \"2026-04-03\",\r\n    \"descricao\": \"Uma exposição que traz poucos significados.\",\r\n    \"museu\": {\r\n        \"id\": 2\r\n    },\r\n    \"titulo\": \"A arte da ausência\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/exposicoes/inserir/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "exposicoes",
+                "inserir",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Alterar",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"curador\": {\r\n        \"id\": 2\r\n    },\r\n    \"data_inicio\": \"2026-03-04\",\r\n    \"data_termino\": \"2026-04-03\",\r\n    \"descricao\": \"Obras marcadas por tudo que tem sentido.\",\r\n    \"museu\": {\r\n        \"id\": 1\r\n    },\r\n    \"titulo\": \"A arte de XYZ\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/exposicoes/alterar/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "exposicoes",
+                "alterar",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/exposicoes/deletar/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "exposicoes",
+                "deletar",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Prêmio",
+      "item": [
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/premios/listar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "premios",
+                "listar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar por Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/premios/listar/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "premios",
+                "listar",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Inserir",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"ano\": 2026,\r\n    \"exposicao\": {\r\n        \"id\": 2\r\n    },\r\n    \"honorifico\": \"Melhor exposição do ano de 2026\",\r\n    \"titulo\": \"Prêmio Sentido\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/premios/inserir/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "premios",
+                "inserir",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Alterar",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"ano\": 2026,\r\n    \"exposicao\": {\r\n        \"id\": 2\r\n    },\r\n    \"honorifico\": \"Melhor exposição do ano de 2026\",\r\n    \"titulo\": \"Prêmio ABCD\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/premios/alterar/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "premios",
+                "alterar",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/premios/deletar/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "premios",
+                "deletar",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Museu",
+      "item": [
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/museus/listar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "museus",
+                "listar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar por Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/museus/listar/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "museus",
+                "listar",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Inserir",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"cep\": \"87654321\",\r\n    \"descricao\": \"Museu do Louvre\",\r\n    \"logradouro\": \"Rue de Rivoli\",\r\n    \"nome\": \"Louvre\",\r\n    \"numero\": 75001\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/museus/inserir/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "museus",
+                "inserir",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Alterar",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"cep\": \"12345678\",\r\n    \"descricao\": \"Museu de Arte de São Paulo\",\r\n    \"id\": 1,\r\n    \"logradouro\": \"Avenida Paulista\",\r\n    \"nome\": \"MASP Assis Chateaubriand\",\r\n    \"numero\": 123\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/museus/alterar/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "museus",
+                "alterar",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/museus/deletar/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "museus",
+                "deletar",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exposições de um Museu",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/exposicoes/museu/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "exposicoes",
+            "museu",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obras de uma exposição",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Prêmios de uma exposiçaõ",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ]
+}
