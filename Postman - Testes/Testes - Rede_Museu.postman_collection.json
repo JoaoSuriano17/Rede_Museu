@@ -669,18 +669,38 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "http://localhost:8080/obras/exposicao/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "obras",
+            "exposicao",
+            "1"
+          ]
         }
       },
       "response": []
     },
     {
-      "name": "Prêmios de uma exposiçaõ",
+      "name": "Prêmios de uma exposição",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "http://localhost:8080/premios/exposicao/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "premios",
+            "exposicao",
+            "1"
+          ]
         }
       },
       "response": []
