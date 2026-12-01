@@ -48,7 +48,6 @@ CREATE TABLE premio (
  ano INT NOT NULL,
  honorifico VARCHAR(100),
  id_exposicao BIGINT NOT NULL,
- CONSTRAINT uq_premio_exposicao UNIQUE (id_exposicao),
  CONSTRAINT fk_premio_exposicao FOREIGN KEY (id_exposicao) REFERENCES exposicao(id)
 );
 
